@@ -1,0 +1,45 @@
+
+SKILL 13 – Deployment of Full Stack Application
+
+Step 1 – Generate React Production Build
+----------------------------------------
+cd frontend
+npm install
+npm run build
+
+This creates a 'build' folder containing optimized static files.
+
+Step 2 – Package Spring Boot Backend
+------------------------------------
+cd backend
+mvn clean package
+
+This generates:
+target/deploydemo-0.0.1-SNAPSHOT.jar
+
+Step 3 – Run Backend JAR
+------------------------
+java -jar target/deploydemo-0.0.1-SNAPSHOT.jar
+
+Verify API:
+http://localhost:8080/api/message
+
+Step 4 – Configure Environment Variables
+----------------------------------------
+React uses:
+REACT_APP_API_URL=http://localhost:8080/api
+
+Step 5 – Deploy React Build
+---------------------------
+Option A – Copy build folder into Spring Boot:
+backend/src/main/resources/static
+
+Option B – Deploy using Nginx:
+Copy build files to /var/www/html
+
+Step 6 – Test Application
+-------------------------
+Open browser:
+http://localhost
+
+Frontend calls backend API and displays message.
